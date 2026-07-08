@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1000216839497",
+    "project_id": "br-com-planilha-a2d6c",
+    "storage_bucket": "br-com-planilha-a2d6c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1000216839497:android:0e3c73031310dbfa71c698",
+        "android_client_info": {
+          "package_name": "br.com.planilha"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAkBQSYlJsmSrOFwiVDoa2t7V4Iyv4uF0k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
