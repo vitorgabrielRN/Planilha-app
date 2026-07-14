@@ -12,4 +12,6 @@
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+/local.properties
+app/src/main/assets/br-com-planilha-a2d6c-f8416ba54ce2.json
+*/google-services.json
