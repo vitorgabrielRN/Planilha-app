@@ -1,8 +1,9 @@
-package br.com.planilha
+package br.com.planilha.viewModel
 
 import android.graphics.Bitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import br.com.planilha.ui.state.UiState
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.content

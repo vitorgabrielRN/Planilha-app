@@ -1,4 +1,4 @@
-package br.com.planilha
+package br.com.planilha.ui.state
 
 sealed interface UiState {
 
