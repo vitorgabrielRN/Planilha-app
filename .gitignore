@@ -1,21 +1,30 @@
-# IDE & Gradle
+# ─── Build outputs (qualquer nível de módulo) ─────────────────────────────────
+build/
+**/build/
+
+# ─── IDE & Gradle ──────────────────────────────────────────────────────────────
 *.iml
 .gradle/
 .idea/
-/build/
-/*/build/
 .DS_Store
 
-# Local properties & credentials (NÃO versionar informações de máquina ou chaves)
-/local.properties
-/gradle.properties.user
+# ─── Local properties & credenciais (NÃO versionar) ──────────────────────────
+local.properties
+**/local.properties
+gradle.properties.user
+
+# ─── Arquivos JSON sensíveis (google-services, service-account, etc.) ─────────
 *.json
+# Exceções: resources de strings em JSON que fazem parte do código
 !/app/src/main/res/**/*.json
 !/core/data/src/main/res/**/*.json
 
-# Executáveis e relatórios
-/captures
-.externalNativeBuild
-.cxx
+# ─── Executáveis e relatórios ─────────────────────────────────────────────────
+captures/
+.externalNativeBuild/
+.cxx/
 *.apk
 *.aab
+*.apks
+# Kotlin compiler cache
+.kotlin/

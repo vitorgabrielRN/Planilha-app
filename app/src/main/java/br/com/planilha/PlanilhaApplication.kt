@@ -1,7 +1,18 @@
 package br.com.planilha
 
 import android.app.Application
-import dagger.hilt.android.HiltAndroidApp
+import br.com.planilha.servicos.di.servicosModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
 
-@HiltAndroidApp
-class PlanilhaApplication : Application()
+class PlanilhaApplication : Application() {
+
+    override fun onCreate() {
+        super.onCreate()
+
+        startKoin {
+            androidContext(this@PlanilhaApplication)
+            modules(servicosModule)
+        }
+    }
+}
