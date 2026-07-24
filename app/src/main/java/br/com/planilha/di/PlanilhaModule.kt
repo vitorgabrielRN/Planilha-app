@@ -1,4 +1,9 @@
 package br.com.planilha.di
 
-class PlanilhaModule {
-}
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+
+@Module
+@InstallIn(SingletonComponent::class)
+object PlanilhaModule
