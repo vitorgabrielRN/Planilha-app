@@ -1,0 +1,10 @@
+# Exemplo de configurações do Gradle do projeto.
+# Copie este arquivo para 'gradle.properties' se necessário.
+
+org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+org.gradle.configuration-cache=true
+kotlin.code.style=official
+
+# Propriedades AndroidX necessárias para o Room e Jetpack
+android.useAndroidX=true
+android.nonTransitiveRClass=true

@@ -5,9 +5,6 @@ import br.com.planilha.data.local.TipoTransacao
 
 object SpreadsheetCellMapper {
 
-    /**
-     * Mapeia as linhas retornadas do Google Sheets (B10:E28) para Entradas.
-     */
     fun parseEntradas(rows: List<List<Any>>?, mesAno: String): List<ItemPlanilhaEntity> {
         if (rows == null) return emptyList()
         val result = mutableListOf<ItemPlanilhaEntity>()
@@ -35,9 +32,6 @@ object SpreadsheetCellMapper {
         return result
     }
 
-    /**
-     * Mapeia as linhas retornadas do Google Sheets (G10:L28) para Gastos Fixos.
-     */
     fun parseGastosFixos(rows: List<List<Any>>?, mesAno: String): List<ItemPlanilhaEntity> {
         if (rows == null) return emptyList()
         val result = mutableListOf<ItemPlanilhaEntity>()
@@ -67,9 +61,6 @@ object SpreadsheetCellMapper {
         return result
     }
 
-    /**
-     * Mapeia as linhas retornadas do Google Sheets (B34:F77) para Gastos Variáveis.
-     */
     fun parseGastosVariaveis(rows: List<List<Any>>?, mesAno: String): List<ItemPlanilhaEntity> {
         if (rows == null) return emptyList()
         val result = mutableListOf<ItemPlanilhaEntity>()
@@ -100,9 +91,6 @@ object SpreadsheetCellMapper {
         return result
     }
 
-    /**
-     * Converte um objeto ItemPlanilhaEntity para uma linha da planilha (Row) pronta para ser enviada.
-     */
     fun toRowValue(item: ItemPlanilhaEntity): List<Any> {
         return when (item.tipo) {
             TipoTransacao.ENTRADA -> listOf(
@@ -116,7 +104,7 @@ object SpreadsheetCellMapper {
                 "R$ %.2f".format(item.valor),
                 item.data,
                 item.categoria ?: "",
-                "", // Coluna K/J gap
+                "",
                 if (item.statusConcluido) "TRUE" else "FALSE"
             )
             TipoTransacao.GASTO_VARIAVEL, TipoTransacao.CARTAO_CREDITO -> listOf(

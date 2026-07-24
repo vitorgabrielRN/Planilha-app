@@ -1,17 +1,21 @@
+# IDE & Gradle
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+.gradle/
+.idea/
+/build/
+/*/build/
 .DS_Store
-/build
+
+# Local properties & credentials (NÃO versionar informações de máquina ou chaves)
+/local.properties
+/gradle.properties.user
+*.json
+!/app/src/main/res/**/*.json
+!/core/data/src/main/res/**/*.json
+
+# Executáveis e relatórios
 /captures
 .externalNativeBuild
 .cxx
-/local.properties
-app/src/main/assets/br-com-planilha-a2d6c-f8416ba54ce2.json
-*/google-services.json
+*.apk
+*.aab

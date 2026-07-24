@@ -1,0 +1,4 @@
+## Exemplo de arquivo local.properties para configuração do ambiente local.
+# Copie este arquivo para 'local.properties' e configure o caminho do SDK do Android.
+
+sdk.dir=/caminho/para/seu/Android/Sdk

@@ -18,3 +18,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "planilha"
 include(":app")
+include(":core:data")

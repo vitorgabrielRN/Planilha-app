@@ -50,11 +50,6 @@ class PlanilhaRepository @Inject constructor(
         configDataStore.updateConfig(spreadsheetId, apiKey, sheetName, webhookUrl, autoSync)
     }
 
-    /**
-     * Sincronização Bidirecional:
-     * 1. Busca os dados remotos do Google Sheets e salva no Room.
-     * 2. Envia os itens criados localmente ainda não sincronizados para o endpoint da planilha.
-     */
     suspend fun sincronizarPlanilha(mesAno: String): Result<Int> {
         return try {
             val config = configFlow.first()
@@ -73,7 +68,6 @@ class PlanilhaRepository @Inject constructor(
                 dao.insertAll(remoteItems)
             }
 
-            // Sincroniza pendentes locais se Webhook URL estiver configurado
             if (config.webhookUrl.isNotBlank()) {
                 val pendentes = dao.getItensNaoSincronizados()
                 val syncedIds = mutableListOf<Long>()

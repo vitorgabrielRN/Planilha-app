@@ -22,9 +22,6 @@ class GoogleSheetsService @Inject constructor(
     private val httpClient: HttpClient
 ) {
 
-    /**
-     * Busca os dados da aba especificada da planilha usando a API pública do Google Sheets v4 ou Endpoint HTTP.
-     */
     suspend fun fetchSheetItems(
         spreadsheetId: String,
         apiKey: String,
@@ -35,17 +32,14 @@ class GoogleSheetsService @Inject constructor(
         val items = mutableListOf<ItemPlanilhaEntity>()
 
         try {
-            // Range de Entradas: B10:E28
             val entradasRange = "'$sheetName'!B10:E28"
             val entradasRows = fetchRange(spreadsheetId, apiKey, entradasRange)
             items.addAll(SpreadsheetCellMapper.parseEntradas(entradasRows, sheetName))
 
-            // Range de Gastos Fixos: G10:L28
             val gastosFixosRange = "'$sheetName'!G10:L28"
             val gastosFixosRows = fetchRange(spreadsheetId, apiKey, gastosFixosRange)
             items.addAll(SpreadsheetCellMapper.parseGastosFixos(gastosFixosRows, sheetName))
 
-            // Range de Gastos Variáveis: B34:F77
             val gastosVariaveisRange = "'$sheetName'!B34:F77"
             val gastosVariaveisRows = fetchRange(spreadsheetId, apiKey, gastosVariaveisRange)
             items.addAll(SpreadsheetCellMapper.parseGastosVariaveis(gastosVariaveisRows, sheetName))
@@ -57,9 +51,6 @@ class GoogleSheetsService @Inject constructor(
         return@withContext items
     }
 
-    /**
-     * Envia itens novos/alterados para o Webhook do Google Apps Script ou Endpoint de Integração.
-     */
     suspend fun syncItemToSheet(
         webhookUrl: String,
         item: ItemPlanilhaEntity
